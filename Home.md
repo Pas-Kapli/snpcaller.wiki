@@ -62,10 +62,32 @@ Explanations:
 
 
 ## Mapping paired-end reads on the reference genome with bwa
+The `bwa mem` algorithm works by seeding alignments with maximal exact matches (MEMs) and then extending seeds with the affine-gap Smith-Waterman algorithm. The output is written in a `sam` file. 
 
 ```
 bwa mem -R "@RG\\tID:sub1m_SRR13997829\\tSM:sub1m_SRR13997829\\tPL:Illumina" -M ref-NW_021166489.fna sub1m_SRR13997829_{1,2}.fastq.gz > sam
 ```
 
-The `-R` option is used to specify a read group header line for the input reads. The read group header line provides metadata about the sequencing run, including the sequencing platform, sequencing center, library preparation protocol, and individual sample information. The read group header line is typically included in BAM files produced from the aligned reads and is used by downstream analysis tools for quality control and sample identification.
+The `-R` option is used to specify a read group header line for the input reads. The read group header line provides metadata about the sequencing run, including the sequencing platform, individual sample information etc. The read group header line is typically included in BAM files produced from the aligned reads and is used by downstream analysis tools for quality control and sample identification.
 
+## Convert SAM to BAM files
+SAM files are too large text files and it is better to be converted to the equivalent binary file format (BAM). In the below commands, the SAM file is converted to a BAM file where the fix mate information of the paired-end reads is recorded, then the reads are sorted by mapping position, and finally, the BAM file is indexed. 
+
+```
+samtools fixmate -O bam sam bam_fixmate
+samtools sort -O bam -o bam_sort bam_fixmate
+samtools index bam_sort
+```
+
+### Mark duplicate reads and coverage
+
+It is important to mark duplicate reads before variant calling to avoid biases this can be done with `gatk` as a preprocessing step. More details about duplicates can be found [here](https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-)
+
+```
+gatk --java-options "-Xmx1g" MarkDuplicates -I bam_sort -O markdup.bam -M bam_markdup_metrics.txt
+samtools index markdup.bam
+samtools coverage markdup.bam > coverage.txt
+sed "s/ref-NW_021166489.fn/sub1m_SRR13997829/;s/#rname/id/" coverage.txt > ${id}_coverage.txt
+```
+
+After marking duplicates we use samtools to index the bam file as before and we can optionally also get the coverage per chromosome. The sed command replaces the headers of the file and renames it in case we run another sample in the same folder. 
