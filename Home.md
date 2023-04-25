@@ -1,6 +1,6 @@
-## Preparation of reference genome
+# Preparation of reference genome
 
-**Indexing:**
+## Indexing
 
 1. Indexing with samtools requires the reference genome in a fasta file format as input and it returns a binary file (`*.fai`) that contains information about the sequence names, lengths, and byte offsets within the reference genome file.
 
@@ -12,7 +12,7 @@ $ samtools faidx ref-NW_021166489.fna
 ```
 
 
-2. Indexing with bwa is necessary before running the `BWA` aligner to quickly map sequencing reads to the reference genome. It takes as  as input the reference genome in fasta file format and generates several auxiliary files in addition to the `*.bwt` file. \
+2. Indexing with `bwa` is necessary before running the `BWA` aligner to quickly map sequencing reads to the reference genome. It takes as  as input the reference genome in fasta file format and generates several auxiliary files in addition to the `*.bwt` file. \
 
 
 The command for it is the following:
@@ -33,6 +33,9 @@ $ gatk CreateSequenceDictionary -R ref-NW_021166489.fna -O ref-NW_021166489.fna.
 
 
 The output is a sequence dictionary in a text file that contains metadata about the reference genome sequences, such as the sequence name, length, and location. The sequence dictionary is an important file that is often required by downstream tools that work with genomic data, such as alignment and variant calling tools.
+
+
+# Processing and mapping of reads on genomes
 
 ## Filtering of reads with trimmomatic
 
@@ -62,6 +65,8 @@ Explanations:
 
 
 ## Mapping paired-end reads on the reference genome with bwa
+
+
 The `bwa mem` algorithm works by seeding alignments with maximal exact matches (MEMs) and then extending seeds with the affine-gap Smith-Waterman algorithm. The output is written in a `sam` file. 
 
 ```
@@ -79,7 +84,7 @@ samtools sort -O bam -o bam_sort bam_fixmate
 samtools index bam_sort
 ```
 
-### Mark duplicate reads and coverage
+## Mark duplicate reads and calculate coverage
 
 It is important to mark duplicate reads before variant calling to avoid biases this can be done with `gatk` as a preprocessing step. More details about duplicates can be found [here](https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-)
 
@@ -91,3 +96,10 @@ sed "s/ref-NW_021166489.fn/sub1m_SRR13997829/;s/#rname/id/" coverage.txt > ${id}
 ```
 
 After marking duplicates we use samtools to index the bam file as before and we can optionally also get the coverage per chromosome. The sed command replaces the headers of the file and renames it in case we run another sample in the same folder. 
+
+## Call SNPs 
+
+
+```
+gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829.g.vcf.gz -ERC GVCF -ploidy 2 -mbq 20
+```
