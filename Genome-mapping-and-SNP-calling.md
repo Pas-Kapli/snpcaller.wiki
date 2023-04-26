@@ -33,7 +33,7 @@ Explanations:
 The `bwa mem` algorithm works by seeding alignments with maximal exact matches (MEMs) and then extending seeds with the affine-gap Smith-Waterman algorithm. The output is written in a `sam` file. 
 
 ```
-bwa mem -R "@RG\\tID:sub1m_SRR13997829\\tSM:sub1m_SRR13997829\\tPL:Illumina" -M ref-NW_021166489.fna sub1m_SRR13997829_{1,2}.fastq.gz > sam
+bwa mem -R "@RG\\tID:sub1m_SRR13997829\\tSM:sub1m_SRR13997829\\tPL:Illumina" -M ref-NW_021166489.fna sub1m_SRR13997829_{1,2}_paired.fastq.gz > sam
 ```
 
 The `-R` option is used to specify a read group header line for the input reads. The read group header line provides metadata about the sequencing run, including the sequencing platform, individual sample information etc. The read group header line is typically included in BAM files produced from the aligned reads and is used by downstream analysis tools for quality control and sample identification.
