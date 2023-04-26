@@ -33,6 +33,14 @@ gatk VariantFiltration -R ref-NW_021166489.fna -V dbcohort -O joint_filt.vcf.gz 
 4. `--filter-expression "QD < 2.0 || MQ < 40.0"`: Specifies the filter expression. In this case, the expression includes three filter variants with QD < 2.0, variants with FS > 60.0, and variants with MQ < 40.0. This means that variants with a Quality by Depth (QD) value less than 2.0 or a Mapping Quality (MQ) value less than 40.0 will be filtered out. The || operator means "or".
 5. `--filter-name "my_filters"`: Specifies a name for the filter that will be added to the FILTER field of the output VCF file. In this case, the name is "my_filters".
 
+## Output VCF file format
+
+```
+#CHROM	        POS	ID	REF	ALT	QUAL	FILTER	INFO		                                                                                                FORMAT	  sub1m_SRR13997829	sub1m_SRR14009418
+NC_041329.1	755	.	T	C	152.68	PASS	AC=4;AF=1.00;AN=4;DP=4;ExcessHet=0.0000;FS=0.000;MLEAC=3;MLEAF=0.750;MQ=60.00;QD=25.36;SOR=3.258	GT:AD:DP:GQ:PL	1/1:0,2:2:6:84,6,0	1/1:0,2:2:6:84,6,0
+```
+Similar format as described for the [vcf file before](https://github.com/Pas-Kapli/snpcaller/wiki/Genome-mapping-and-SNP-calling#output-vcf-file) but now there are two sample columns (i.e., as many samples as processed together).
+
 ## Summary of results
 
 A summary of the SNP results can be created using the `bcftools`:
