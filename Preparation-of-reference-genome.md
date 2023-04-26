@@ -1,5 +1,3 @@
-# Preparation of reference genome
-
 ## Indexing
 
 1. Indexing with samtools requires the reference genome in a fasta file format as input and it returns a binary file (`*.fai`) that contains information about the sequence names, lengths, and byte offsets within the reference genome file.
