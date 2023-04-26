@@ -107,3 +107,17 @@ After marking duplicates we use samtools to index the bam file as before and we 
 ```
 gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829.g.vcf.gz -ERC GVCF -ploidy 2 -mbq 20
 ```
+
+## Jointly calling variants from multiple samples
+
+The "GenomicsDBImport" tool reads in data from one or more VCF files and creates a GenomicsDB database by partitioning the data based on genomic position. The resulting database is then ready for use with downstream GATK tools, such as the "GenotypeGVCFs" tool, which can be used to perform joint genotyping of multiple samples. The output folder is not really readable it has to be further processed. 
+
+```
+gatk GenomicsDBImport -R ref-NW_021166489.fna --sample-name-map sample_map.txt --genomicsdb-workspace-path dbcohort -L NC_041329.1 --batch-size 200
+```
+
+1. `-R ref-NW_021166489.fna`: Specifies the reference genome fasta file.
+2. `--sample-name-map sample_map.txt` Specifies a text file that maps sample IDs to their corresponding BAM/VCF files.
+3. `--genomicsdb-workspace-path dbcohort` Specifies the path to the output directory where the GenomicsDB workspace will be created. The name of the workspace is "dbcohort".
+4. `-L ref-NW_021166489.fna` Specifies the genomic interval(s) to import. In this case, it specifies the entire genome by using the reference genome fasta file as the interval input. It could have been something like `-L chr1:1000000-2000000` if we wanted to do a specific part of a genome. 
+5.`--batch-size 200` This option determines how many samples are processed at a time before writing to disk. Larger batch size can increase performance but also requires more memory.
