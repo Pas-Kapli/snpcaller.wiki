@@ -2,6 +2,6 @@ This is a description of the main commands followed in the [snpplet](https://git
 
 [Preparation of reference genome](https://github.com/Pas-Kapli/snpcaller/wiki/Preparation-of-reference-genome)
 
-[Mapping reads on genome](https://github.com/Pas-Kapli/snpcaller/wiki/Mapping-reads-on-genomes)
+[Mapping reads on genome](https://github.com/Pas-Kapli/snpcaller/wiki/Mapping-reads-on-genome)
 
 [Jointly calling variants from multiple samples](https://github.com/Pas-Kapli/snpcaller/wiki/Jointly-calling-variants-from-multiple-samples)
