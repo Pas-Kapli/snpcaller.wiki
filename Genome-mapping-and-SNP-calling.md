@@ -74,3 +74,28 @@ gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829
 4. `-ERC GVCF` this specifies the calling mode for HaplotypeCaller. In this case, it will generate a Genomic VCF (GVCF) file for each sample.
 5. `-ploidy 2` this sets the expected ploidy (number of sets of chromosomes) for the sample. In this case, it is set to 2, which is the default for diploid organisms like humans.
 6. `-mbq 20` this sets the minimum base quality score to use for calling variants. Any base with a quality score lower than 20 will be filtered out.
+
+## Output VCF file:
+
+```
+#CHROM	      POS	ID	REF	ALT	      QUAL	FILTER	INFO	FORMAT	              sub1m_SRR13997829
+NC_041329.1	1	.	C	<NON_REF>	.	.	END=485	GT:DP:GQ:MIN_DP:PL	0/0:0:0:0:0,0,0
+NC_041329.1	486	.	A	<NON_REF>	.	.	END=513	GT:DP:GQ:MIN_DP:PL	0/0:1:3:1:0,3,42
+```
+
+Explanations:
+`CHROM` The name of the chromosome or contig where the variant is located.
+`POS` The position of the variant on the chromosome or contig.
+`ID` The unique identifier for the variant (in this case, there is no identifier).
+`REF` The reference allele at the position. 
+`ALT` The alternate allele(s) at the position (in this case, there is a single alternate allele, which is represented as <NON_REF>).
+`QUAL` The variant quality score, which represents the confidence in the variant call (in this case, there is no quality score and it is represented as a dot).
+`FILTER` The filter status of the variant call (in this case, there is no filter status and it is represented as a dot).
+`INFO` Additional information about the variant, is provided as a semicolon-separated list of key=value pairs (in this case, there is a single INFO field: END, which indicates the end position of the variant).
+`FORMAT` The format of the genotype information for each sample (in this case, it is GT:DP:GQ:MIN_DP:PL, which stands for Genotype, Depth, Genotype Quality, Minimum Depth, and Phred-scaled Likelihood).
+
+The genotype information for the sample is provided in the following column:
+
+    Sample sub1m_SRR13997829: 0/0:1:3:1:0,3,42
+
+The genotype information indicates that the sample has a homozygous reference genotype (0/0), where the reference allele A is present in two copies. The other fields provide additional information about the genotype, such as the depth (DP), genotype quality (GQ), minimum depth (MIN_DP), and likelihood (PL) scores. In this case, the genotype quality is 3 and the likelihoods for the different genotypes are 0, 3, and 42
