@@ -84,15 +84,15 @@ NC_041329.1	486	.	A	<NON_REF>	.	.	END=513	GT:DP:GQ:MIN_DP:PL	0/0:1:3:1:0,3,42
 ```
 
 Explanations:
-`CHROM` The name of the chromosome or contig where the variant is located.
-`POS` The position of the variant on the chromosome or contig.
-`ID` The unique identifier for the variant (in this case, there is no identifier).
-`REF` The reference allele at the position. 
-`ALT` The alternate allele(s) at the position (in this case, there is a single alternate allele, which is represented as <NON_REF>).
-`QUAL` The variant quality score, which represents the confidence in the variant call (in this case, there is no quality score and it is represented as a dot).
-`FILTER` The filter status of the variant call (in this case, there is no filter status and it is represented as a dot).
-`INFO` Additional information about the variant, is provided as a semicolon-separated list of key=value pairs (in this case, there is a single INFO field: END, which indicates the end position of the variant).
-`FORMAT` The format of the genotype information for each sample (in this case, it is GT:DP:GQ:MIN_DP:PL, which stands for Genotype, Depth, Genotype Quality, Minimum Depth, and Phred-scaled Likelihood).
+* `CHROM` The name of the chromosome or contig where the variant is located.
+* `POS` The position of the variant on the chromosome or contig.
+* `ID` The unique identifier for the variant (in this case, there is no identifier).
+* `REF` The reference allele at the position. 
+* `ALT` The alternate allele(s) at the position (in this case, there is a single alternate allele, which is represented as <NON_REF>).
+* `QUAL` The variant quality score, which represents the confidence in the variant call (in this case, there is no quality score and it is represented as a dot).
+* `FILTER` The filter status of the variant call (in this case, there is no filter status and it is represented as a dot).
+* `INFO` Additional information about the variant, is provided as a semicolon-separated list of key=value pairs (in this case, there is a single INFO field: END, which indicates the end position of the variant).
+* `FORMAT` The format of the genotype information for each sample (in this case, it is GT:DP:GQ:MIN_DP:PL, which stands for Genotype, Depth, Genotype Quality, Minimum Depth, and Phred-scaled Likelihood).
 
 The genotype information for the sample is provided in the following column:
 
