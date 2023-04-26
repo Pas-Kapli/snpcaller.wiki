@@ -108,7 +108,9 @@ After marking duplicates we use samtools to index the bam file as before and we 
 gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829.g.vcf.gz -ERC GVCF -ploidy 2 -mbq 20
 ```
 
-## Jointly calling variants from multiple samples
+# Jointly calling variants from multiple samples
+
+## Database with all samples 
 
 The "GenomicsDBImport" tool reads in data from one or more VCF files and creates a GenomicsDB database by partitioning the data based on genomic position. The resulting database is then ready for use with downstream GATK tools, such as the "GenotypeGVCFs" tool, which can be used to perform joint genotyping of multiple samples. The output folder is not really readable it has to be further processed. 
 
@@ -121,3 +123,24 @@ gatk GenomicsDBImport -R ref-NW_021166489.fna --sample-name-map sample_map.txt -
 3. `--genomicsdb-workspace-path dbcohort` Specifies the path to the output directory where the GenomicsDB workspace will be created. The name of the workspace is "dbcohort".
 4. `-L ref-NW_021166489.fna` Specifies the genomic interval(s) to import. In this case, it specifies the entire genome by using the reference genome fasta file as the interval input. It could have been something like `-L chr1:1000000-2000000` if we wanted to do a specific part of a genome. 
 5.`--batch-size 200` This option determines how many samples are processed at a time before writing to disk. Larger batch size can increase performance but also requires more memory.
+
+## Create the joint VCF file
+
+Using the database created above `GenotypeGVCFs` can create the joint vcf file given the reference genome in fasta file. 
+
+```
+gatk GenotypeGVCFs -R ref-NW_021166489.fna -V gendb://dbcohort -O joint.vcf.gz -ploidy 2
+```
+
+## Filtering of low-quality SNPs
+
+
+```
+gatk VariantFiltration -R ref-NW_021166489.fna -V dbcohort -O joint_filt.vcf.gz -filter "QD < 2.0 || MQ < 40.0" --filter-name my-filters
+```
+
+1. `-R reference.fasta` Specifies the reference genome fasta file.
+2. `-V input.vcf` Specifies the input VCF file that contains the variants to be filtered.
+3. `-O  joint_filt.vcf.gz` Specifies the output VCF file that will contain the filtered variants.
+4. `--filter-expression "QD < 2.0 || FS > 60.0 || MQ < 40.0"`: Specifies the filter expression. In this case, the expression includes three filters variants with QD < 2.0, variants with FS > 60.0, and variants with MQ < 40.0. The double pipe (||) between each filter means "or". Any variant that meets one or more of these filter criteria will be filtered out.
+5. `--filter-name "my_filters"`: Specifies a name for the filter that will be added to the FILTER field of the output VCF file. In this case, the name is "my_filters".
