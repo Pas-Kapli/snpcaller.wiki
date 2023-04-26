@@ -139,8 +139,25 @@ gatk GenotypeGVCFs -R ref-NW_021166489.fna -V gendb://dbcohort -O joint.vcf.gz -
 gatk VariantFiltration -R ref-NW_021166489.fna -V dbcohort -O joint_filt.vcf.gz -filter "QD < 2.0 || MQ < 40.0" --filter-name my-filters
 ```
 
-1. `-R reference.fasta` Specifies the reference genome fasta file.
-2. `-V input.vcf` Specifies the input VCF file that contains the variants to be filtered.
+1. `-R ref-NW_021166489.fna` Specifies the reference genome fasta file.
+2. `-V gendb://dbcohor` the name of the GenomicsDB workspace created above. This allows the VariantFiltration tool to apply the filtering criteria to the samples stored in the GenomicsDB workspace.
 3. `-O  joint_filt.vcf.gz` Specifies the output VCF file that will contain the filtered variants.
-4. `--filter-expression "QD < 2.0 || FS > 60.0 || MQ < 40.0"`: Specifies the filter expression. In this case, the expression includes three filters variants with QD < 2.0, variants with FS > 60.0, and variants with MQ < 40.0. The double pipe (||) between each filter means "or". Any variant that meets one or more of these filter criteria will be filtered out.
+4. `--filter-expression "QD < 2.0 || MQ < 40.0"`: Specifies the filter expression. In this case, the expression includes three filter variants with QD < 2.0, variants with FS > 60.0, and variants with MQ < 40.0. This means that variants with a Quality by Depth (QD) value less than 2.0 or a Mapping Quality (MQ) value less than 40.0 will be filtered out. The || operator means "or".
 5. `--filter-name "my_filters"`: Specifies a name for the filter that will be added to the FILTER field of the output VCF file. In this case, the name is "my_filters".
+
+## Summary of results
+
+A summary of the SNP results can be created using the `bcftools`:
+
+```
+bcftools stats -F ref-NW_021166489.fna joint_filt.vcf.gz > joint_filtered_stats.txt
+```
+
+## Conversion of SNP data to an alignment
+
+```
+gatk VariantsToTable -V joint_filt.vcf.gz -O gt -F POS -GF GT
+sed -i.tmp '1d' tmp
+sed $'s/^/>/;s/.GT,/\\\n/g;s/,//g;s/[\.\*]/-/g' tmp > aln.fasta
+```
+
