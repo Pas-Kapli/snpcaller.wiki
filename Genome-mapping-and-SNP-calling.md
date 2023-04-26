@@ -49,7 +49,7 @@ samtools index bam_sort
 
 ## Mark duplicate reads and calculate coverage
 
-It is important to mark duplicate reads before variant calling to avoid biases this can be done with `gatk` as a preprocessing step. More details about duplicates can be found [here](https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-)
+It is important to mark duplicate reads before variant calling to avoid biases in SNP calling; this can be done with `gatk` as a preprocessing step. More details about duplicates can be found [here](https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-)
 
 ```
 gatk --java-options "-Xmx1g" MarkDuplicates -I bam_sort -O markdup.bam -M bam_markdup_metrics.txt
@@ -66,3 +66,11 @@ After marking duplicates we use samtools to index the bam file as before and we 
 ```
 gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829.g.vcf.gz -ERC GVCF -ploidy 2 -mbq 20
 ```
+*Explanations:*
+
+1. `-R ref-NW_021166489.fna` this specifies the reference genome file to which the sequencing reads were aligned.
+2. `-I markdup.bam` this specifies the input file, which is the aligned sequencing reads file in BAM format.
+3. `-O sub1m_SRR13997829.g.vcf.gz` this specifies the output file, which will contain the variant calls in compressed VCF format.
+4. `-ERC GVCF` this specifies the calling mode for HaplotypeCaller. In this case, it will generate a Genomic VCF (GVCF) file for each sample.
+5. `-ploidy 2` this sets the expected ploidy (number of sets of chromosomes) for the sample. In this case, it is set to 2, which is the default for diploid organisms like humans.
+6. `-mbq 20` this sets the minimum base quality score to use for calling variants. Any base with a quality score lower than 20 will be filtered out.
