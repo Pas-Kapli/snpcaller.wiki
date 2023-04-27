@@ -1,5 +1,7 @@
 ## Indexing
 
+Indexing is necessary for downstream assembly and SNP calling analysis for saving computational time and memory. 
+
 1. Indexing with samtools requires the reference genome in a fasta file format as input and it returns a binary file (`*.fai`) that contains information about the sequence names, lengths, and byte offsets within the reference genome file.
 
 
@@ -9,8 +11,9 @@ The command for it is the following:
 $ samtools faidx ref-NW_021166489.fna
 ```
 
+The output `*.fai` file is necessary for the `gatk CreateSequenceDictionary` in step 3. 
 
-2. Indexing with `bwa` is necessary before running the `BWA` aligner to quickly map sequencing reads to the reference genome. It takes as  as input the reference genome in fasta file format and generates several auxiliary files in addition to the `*.bwt` file. \
+2. Indexing with `bwa` is necessary before running the `bwa` aligner to quickly map sequencing reads to the reference genome. It takes as input the reference genome in fasta file format and generates several auxiliary files in addition to the `*.bwt` file.
 
 
 The command for it is the following:
