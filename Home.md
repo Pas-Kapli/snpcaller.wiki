@@ -4,4 +4,4 @@ This is a description of the main commands followed in the [snpplet](https://git
 
 [Mapping reads on genome and per sample variant calling](https://github.com/Pas-Kapli/snpcaller/wiki/Joint-variant-calling-from-multiple-samples)
 
-[Jointly calling variants from multiple samples](https://github.com/Pas-Kapli/snpcaller/wiki/Jointly-calling-variants-from-multiple-samples)
+[Jointly calling variants from multiple samples](https://github.com/Pas-Kapli/snpcaller/wiki/Joint-variant-calling-from-multiple-samples)
