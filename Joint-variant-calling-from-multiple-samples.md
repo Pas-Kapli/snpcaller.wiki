@@ -20,7 +20,7 @@ Using the database created above `GenotypeGVCFs` can create the joint vcf file g
 gatk GenotypeGVCFs -R ref-NW_021166489.fna -V gendb://dbcohort -O joint.vcf.gz -ploidy 2
 ```
 
-## Filtering of low-quality SNPs
+## Filtering of low-quality SNPs and No SNP data
 
 
 ```
@@ -32,6 +32,16 @@ gatk VariantFiltration -R ref-NW_021166489.fna -V dbcohort -O joint_filt.vcf.gz 
 3. `-O  joint_filt.vcf.gz` Specifies the output VCF file that will contain the filtered variants.
 4. `--filter-expression "QD < 2.0 || MQ < 40.0"`: Specifies the filter expression. In this case, the expression includes three filter variants with QD < 2.0, variants with FS > 60.0, and variants with MQ < 40.0. This means that variants with a Quality by Depth (QD) value less than 2.0 or a Mapping Quality (MQ) value less than 40.0 will be filtered out. The || operator means "or".
 5. `--filter-name "my_filters"`: Specifies a name for the filter that will be added to the FILTER field of the output VCF file. In this case, the name is "my_filters".
+
+```
+gatk SelectVariants -V joint_filt.vcf.gz -O joint_filtered.vcf.gz --exclude-filtered -select-type SNP
+```
+
+Explanations:
+* `-V joint_filt.vcf.gz` Specifies the input VCF file called joint_filt.vcf.gz.
+* `-O joint_filtered.vcf.gz` Specifies the output file name joint_filtered.vcf.gz.
+* `--exclude-filtered` With this option GATK excludes any variants that have been previously filtered by a filter that has been applied to the original VCF file.
+* `-select-type SNP` With this option GATK selects only variants of the SNP type, and exclude other types of variants such as insertions and deletions.
 
 ## Output VCF file format
 
