@@ -88,7 +88,7 @@ Explanations:
 * `POS` The position of the variant on the chromosome or contig.
 * `ID` The unique identifier for the variant (in this case, there is no identifier).
 * `REF` The reference allele at the position. 
-* `ALT` The alternate allele(s) at the position (in this case, there is a single alternate allele, which is represented as <NON_REF>).
+* `ALT` The alternate allele(s) at the position (in this case, it is <NON_REF> which indicates the presence of an unknown alternative allele).
 * `QUAL` The variant quality score, which represents the confidence in the variant call (in this case, there is no quality score and it is represented as a dot).
 * `FILTER` The filter status of the variant call (in this case, there is no filter status and it is represented as a dot).
 * `INFO` Additional information about the variant, is provided as a semicolon-separated list of key=value pairs (in this case, there is a single INFO field: END, which indicates the end position of the variant).
