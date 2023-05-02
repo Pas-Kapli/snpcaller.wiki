@@ -99,3 +99,5 @@ The genotype information for the sample is provided in the following column:
     Sample sub1m_SRR13997829: 0/0:1:3:1:0,3,42
 
 The genotype information indicates that the sample has a homozygous reference genotype (0/0), where the reference allele A is present in two copies. The other fields provide additional information about the genotype, such as the depth (DP), genotype quality (GQ), minimum depth (MIN_DP), and likelihood (PL) scores. In this case, the genotype quality is 3 and the likelihoods for the different genotypes are 0, 3, and 42
+
+[More information on the GVCF file](https://gatk.broadinstitute.org/hc/en-us/articles/360035531812-GVCF-Genomic-Variant-Call-Format)
