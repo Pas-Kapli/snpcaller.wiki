@@ -35,3 +35,16 @@ $ gatk CreateSequenceDictionary -R ref-NW_021166489.fna -O ref-NW_021166489.fna.
 
 The output is a sequence dictionary in a text file that contains metadata about the reference genome sequences, such as the sequence name, length, and location. The sequence dictionary is an important file that is often required by downstream tools that work with genomic data, such as alignment and variant calling tools.
 
+## Repeat modeling and masking
+
+1. Repeat modelling: 
+
+```
+$ BuildDatabase  -name 64176_Podarcis-muralis -engine ncbi PodMur_1.0.fna
+```
+
+```
+$ RepeatModeler -threads 10 -engine ncbi -database 64176_Podarcis-muralis 2>&1 | tee 00_repeatmodeler.lo
+```
+
+2. Repeat masking:
