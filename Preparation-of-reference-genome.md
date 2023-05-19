@@ -48,5 +48,12 @@ $ RepeatModeler -threads 10 -engine ncbi -database 64176_Podarcis-muralis 2>&1 |
 ```
 
 
-
 2. Repeat masking:
+
+```
+BuildDatabase -name 64176_Podarcis-muralis-families 64176_Podarcis-muralis-families.fa
+```
+
+```
+~/RepeatMasker/RepeatMasker -a -e NCBI -lib 64176_Podarcis-muralis-families.fa -pa 30 64176_Podarcis-muralis
+```
