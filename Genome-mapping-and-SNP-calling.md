@@ -7,7 +7,7 @@
 
 
 ```
-java -jar trimmomatic-0.39.jar PE -phred33 sub1m_SRR13997829_{1,2}.fastq.gz \
+java -jar trimmomatic-0.39.jar PE -phred33 -threads 10 sub1m_SRR13997829_{1,2}.fastq.gz \
     sub1m_SRR13997829_1_paired.fastq.gz sub1m_SRR13997829_1_unpaired.fastq.gz \
     sub1m_SRR13997829_2_paired.fastq.gz sub1m_SRR13997829_2_unpaired.fastq.gz \
     ILLUMINACLIP:/d/home3/kaplipa/SOFTWARE/yuttapong-pipeline/data/adapters/TruSeq3-PE-2.fa:2:30:10 \
@@ -17,14 +17,15 @@ java -jar trimmomatic-0.39.jar PE -phred33 sub1m_SRR13997829_{1,2}.fastq.gz \
 
 Explanations:
 
-1. `PE` - specifies that the input files contain paired-end reads.
-2. `-phred33` - specifies that the base quality scores are in Phred+33 format.
-3. `*_{1,2}.fastq.gz` - specifies the input fastq files for both the forward and reverse reads.
-4. `*1_paired.fastq.gz` and `*_2_paired.fastq.gz` - specify the output files for the paired reads, after trimming.
-5. `*1_unpaired.fastq.gz` and `*2_unpaired.fastq.gz` - specify the output files for any unpaired reads, after trimming.
-6. `ILLUMINACLIP:adapters/TruSeq3-PE-2.fa:2:30:10` and `ILLUMINACLIP:adapters/NexteraPE-PE.fa:2:30:10` - specifies the adapter sequences and trimming parameters for the Illumina TruSeq3-PE-2 and NexteraPE-PE adapter sets.
-7. `SLIDINGWINDOW:4:20` - specifies that sliding window trimming should be applied, with a window size of 4 and a minimum average quality score of 20.
-8. `MINLEN:50` - specifies that any reads that are shorter than 50 bases after trimming should be discarded.
+* `PE` - specifies that the input files contain paired-end reads.
+* `-phred33` - specifies that the base quality scores are in Phred+33 format.
+* `-threads` - specifies the number of threads to be used
+* `*_{1,2}.fastq.gz` - specifies the input fastq files for both the forward and reverse reads.
+* `*1_paired.fastq.gz` and `*_2_paired.fastq.gz` - specify the output files for the paired reads, after trimming.
+* `*1_unpaired.fastq.gz` and `*2_unpaired.fastq.gz` - specify the output files for any unpaired reads, after trimming.
+* `ILLUMINACLIP:adapters/TruSeq3-PE-2.fa:2:30:10` and `ILLUMINACLIP:adapters/NexteraPE-PE.fa:2:30:10` - specifies the adapter sequences and trimming parameters for the Illumina TruSeq3-PE-2 and NexteraPE-PE adapter sets.
+* `SLIDINGWINDOW:4:20` - specifies that sliding window trimming should be applied, with a window size of 4 and a minimum average quality score of 20.
+* `MINLEN:50` - specifies that any reads that are shorter than 50 bases after trimming should be discarded.
 
 
 ## Mapping paired-end reads on the reference genome with bwa
@@ -35,10 +36,10 @@ The `bwa mem` algorithm works by seeding alignments with maximal exact matches (
 ```
 bwa mem -R "@RG\\tID:sub1m_SRR13997829\\tSM:sub1m_SRR13997829\\tPL:Illumina" -c 100 -M -T 50 -M ref-NW_021166489.fna sub1m_SRR13997829_{1,2}_paired.fastq.gz > sam
 ```
-1. The `-R` option is used to specify a read group header line for the input reads. The read group header line provides metadata about the sequencing run, including the sequencing platform, individual sample information etc. The read group header line is typically included in BAM files produced from the aligned reads and is used by downstream analysis tools for quality control and sample identification.
-2. `-c 100` sets the maximum number of gap opens allowed during the alignment process. In BWA, gaps can occur due to insertions or deletions in the sequences being aligned. 
-3. `-M` is used to mark shorter split hits as secondary alignments. BWA can generate split alignments for reads that align partially to different regions of the reference genome. The -M option flags shorter split hits as secondary alignments, indicating that they may not represent the primary alignment for a read.
-4. `-T 50` sets the maximum edit distance for an alignment. Edit distance refers to the number of substitutions, insertions, and deletions required to transform a read to its alignment position. Alignments with a higher edit distance will be discarded. 
+* The `-R` option is used to specify a read group header line for the input reads. The read group header line provides metadata about the sequencing run, including the sequencing platform, individual sample information etc. The read group header line is typically included in BAM files produced from the aligned reads and is used by downstream analysis tools for quality control and sample identification.
+* `-c 100` sets the maximum number of gap opens allowed during the alignment process. In BWA, gaps can occur due to insertions or deletions in the sequences being aligned. 
+* `-M` is used to mark shorter split hits as secondary alignments. BWA can generate split alignments for reads that align partially to different regions of the reference genome. The -M option flags shorter split hits as secondary alignments, indicating that they may not represent the primary alignment for a read.
+* `-T 50` sets the maximum edit distance for an alignment. Edit distance refers to the number of substitutions, insertions, and deletions required to transform a read to its alignment position. Alignments with a higher edit distance will be discarded. 
 
 ## Convert SAM to BAM files
 SAM files are too large text files and it is better to be converted to the equivalent binary file format (BAM). In the below commands, the SAM file is converted to a BAM file where the fix mate information of the paired-end reads is recorded, then the reads are sorted by mapping position, and finally, the BAM file is indexed. 
@@ -70,12 +71,12 @@ gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829
 ```
 *Explanations:*
 
-1. `-R ref-NW_021166489.fna` this specifies the reference genome file to which the sequencing reads were aligned.
-2. `-I markdup.bam` this specifies the input file, which is the aligned sequencing reads file in BAM format.
-3. `-O sub1m_SRR13997829.g.vcf.gz` this specifies the output file, which will contain the variant calls in compressed VCF format.
-4. `-ERC GVCF` this specifies the calling mode for HaplotypeCaller. In this case, it will generate a Genomic VCF (GVCF) file for each sample.
-5. `-ploidy 2` this sets the expected ploidy (number of sets of chromosomes) for the sample. In this case, it is set to 2, which is the default for diploid organisms like humans.
-6. `-mbq 20` this sets the minimum base quality score to use for calling variants. Any base with a quality score lower than 20 will be filtered out.
+* `-R ref-NW_021166489.fna` this specifies the reference genome file to which the sequencing reads were aligned.
+* `-I markdup.bam` this specifies the input file, which is the aligned sequencing reads file in BAM format.
+* `-O sub1m_SRR13997829.g.vcf.gz` this specifies the output file, which will contain the variant calls in compressed VCF format.
+* `-ERC GVCF` this specifies the calling mode for HaplotypeCaller. In this case, it will generate a Genomic VCF (GVCF) file for each sample.
+* `-ploidy 2` this sets the expected ploidy (number of sets of chromosomes) for the sample. In this case, it is set to 2, which is the default for diploid organisms like humans.
+* `-mbq 20` this sets the minimum base quality score to use for calling variants. Any base with a quality score lower than 20 will be filtered out.
 
 ## Output GVCF file:
 
