@@ -65,7 +65,7 @@ After marking duplicates we use samtools to index the bam file as before and we 
 
 _The `MarkDuplicates` could alternatively be done with `samtools` with `samtools markdup bam_sort output.bam`. However, the command was throwing me an error when I tried it._
 
-## Call SNPs 
+## Call SNPs with gatk
 
 
 ```
@@ -79,6 +79,12 @@ gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829
 * `-ERC GVCF` this specifies the calling mode for HaplotypeCaller. In this case, it will generate a Genomic VCF (GVCF) file for each sample.
 * `-ploidy 2` this sets the expected ploidy (number of sets of chromosomes) for the sample. In this case, it is set to 2, which is the default for diploid organisms like humans.
 * `-mbq 20` this sets the minimum base quality score to use for calling variants. Any base with a quality score lower than 20 will be filtered out.
+
+## Call SNPs with bcftools
+
+```
+???
+```
 
 ## Output GVCF file:
 
