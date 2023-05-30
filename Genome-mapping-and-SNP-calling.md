@@ -71,7 +71,7 @@ _The `MarkDuplicates` could alternatively be done with `samtools` with `samtools
 ```
 gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829.g.vcf.gz -ERC GVCF -ploidy 2 -mbq 20
 ```
-*Explanations:*
+**Explanations:**
 
 * `-R ref-NW_021166489.fna` this specifies the reference genome file to which the sequencing reads were aligned.
 * `-I markdup.bam` this specifies the input file, which is the aligned sequencing reads file in BAM format.
@@ -83,8 +83,25 @@ gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829
 ## Call SNPs with bcftools
 
 ```
-???
+bcftools mpileup -max-depth 1000000 --threads 10 -Ou -f ref-NW_021166489.fna -I markdup.bam | bcftools call --threads 10 -Ou -m -Ov --ploidy 2 -o sub1m_SRR13997829.g.vcf.gz
 ```
+
+**Explanations:**
+
+_**bcftools mpileup**_
+* `-max-depth 1000000` Sets the maximum read depth per site to 1,000,000. This option limits the maximum number of reads considered at a variant site.
+* `--threads 10` Specifies the number of threads to use for the computation. In this case, it is set to 10, indicating that 10 threads will be utilized for parallel processing.
+* `-Ou` Outputs the results in an uncompressed BCF format.
+* `-f ref-NW_021166489.fna` Specifies the reference genome (needs to be indexed) file to be used for the alignment.
+* `-I markdup.bam` Specifies the input BAM file containing the aligned and marked duplicate reads (generated with gatk before).
+
+_**bcftools call**_
+* `-Ou` Outputs the results in an uncompressed BCF format.
+* `-m` Enables multiallelic calling. This option allows multiple alternate alleles to be considered at variant sites.
+* `-Ov` Specifies the output format as VCF (Variant Call Format).
+* `--ploidy 2` Sets the ploidy of the samples to 2. This assumes a diploid organism where each sample has two sets of chromosomes.
+* `-o sub1m_SRR13997829.g.vcf.gz` Specifies the output file name as "sub1m_SRR13997829.g.vcf.gz", where the variant calls will be written.
+
 
 ## Output GVCF file:
 
