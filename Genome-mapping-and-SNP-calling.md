@@ -55,7 +55,7 @@ samtools index bam_sort
 It is important to mark duplicate reads before variant calling to avoid biases in SNP calling; this can be done with `gatk` as a preprocessing step. More details about duplicates can be found [here](https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-)
 
 ```
-gatk --java-options "-Xmx1g" MarkDuplicates -I bam_sort -O markdup.bam -M bam_markdup_metrics.txt
+gatk --java-options "-Xmx10g" MarkDuplicates -I bam_sort -O markdup.bam -M bam_markdup_metrics.txt
 samtools index markdup.bam
 samtools coverage markdup.bam > coverage.txt
 sed "s/ref-NW_021166489.fn/sub1m_SRR13997829/;s/#rname/id/" coverage.txt > ${id}_coverage.txt
