@@ -63,6 +63,8 @@ sed "s/ref-NW_021166489.fn/sub1m_SRR13997829/;s/#rname/id/" coverage.txt > ${id}
 
 After marking duplicates we use samtools to index the bam file as before and we can optionally also get the coverage per chromosome. The sed command replaces the headers of the file and renames it in case we run another sample in the same folder. 
 
+_The `MarkDuplicates` could alternatively be done with `samtools` with `samtools markdup bam_sort output.bam`. However, the command was throwing me an error when I tried it._
+
 ## Call SNPs 
 
 
