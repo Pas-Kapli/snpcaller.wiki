@@ -102,6 +102,7 @@ _**bcftools call**_
 * `--ploidy 2` Sets the ploidy of the samples to 2. This assumes a diploid organism where each sample has two sets of chromosomes.
 * `-o sub1m_SRR13997829.g.vcf.gz` Specifies the output file name as "sub1m_SRR13997829.g.vcf.gz", where the variant calls will be written.
 
+_with `-v` in the `bcftools call` it will print to file only the variable positions_
 
 ## Output GVCF file:
 
