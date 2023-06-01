@@ -108,7 +108,7 @@ _**bcftools call**_
 * _to continue with the gatk analysis [GenomicsDBImport](https://github.com/Pas-Kapli/snpcaller/wiki/Joint-variant-calling-from-multiple-samples#database-with-all-samples) etc) indexing of the gvcf file is required:_
 
 ```
-bcftools index sub1m_SRR13997829.g.vcf.gz
+tabix sub1m_SRR13997829.g.vcf.gz
 ```
 
 
