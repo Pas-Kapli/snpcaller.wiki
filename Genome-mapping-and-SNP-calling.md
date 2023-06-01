@@ -80,7 +80,7 @@ gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829
 * `-ploidy 2` this sets the expected ploidy (number of sets of chromosomes) for the sample. In this case, it is set to 2, which is the default for diploid organisms like humans.
 * `-mbq 20` this sets the minimum base quality score to use for calling variants. Any base with a quality score lower than 20 will be filtered out.
 
-_This command besides the GVCF file also outputs an indexed file of the GVCF_
+_This command besides the GVCF file also outputs an indexed file of the GVCF. This file is necessary for downstream analysis with gatk_
 
 ## Call SNPs with bcftools
 
