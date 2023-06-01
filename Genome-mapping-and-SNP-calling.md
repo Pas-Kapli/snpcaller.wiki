@@ -105,7 +105,7 @@ _**bcftools call**_
 * `-o sub1m_SRR13997829.g.vcf.gz` Specifies the output file name as "sub1m_SRR13997829.g.vcf.gz", where the variant calls will be written.
 
 * _with `-v` in the `bcftools call` it will print to file only the variable positions_
-* _to continue with the gatk analysis [GenomicsDBImport](https://github.com/Pas-Kapli/snpcaller/wiki/Joint-variant-calling-from-multiple-samples#database-with-all-samples) etc) indexing of the gvcf file is required: _
+* _to continue with the gatk analysis [GenomicsDBImport](https://github.com/Pas-Kapli/snpcaller/wiki/Joint-variant-calling-from-multiple-samples#database-with-all-samples) etc) indexing of the gvcf file is required:_
 
 ```
 bcftools index sub1m_SRR13997829.g.vcf.gz
