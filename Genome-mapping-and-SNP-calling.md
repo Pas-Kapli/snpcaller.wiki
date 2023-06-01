@@ -80,6 +80,8 @@ gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829
 * `-ploidy 2` this sets the expected ploidy (number of sets of chromosomes) for the sample. In this case, it is set to 2, which is the default for diploid organisms like humans.
 * `-mbq 20` this sets the minimum base quality score to use for calling variants. Any base with a quality score lower than 20 will be filtered out.
 
+_This command besides the GVCF file also outputs an indexed file of the GVCF_
+
 ## Call SNPs with bcftools
 
 ```
@@ -102,7 +104,13 @@ _**bcftools call**_
 * `--ploidy 2` Sets the ploidy of the samples to 2. This assumes a diploid organism where each sample has two sets of chromosomes.
 * `-o sub1m_SRR13997829.g.vcf.gz` Specifies the output file name as "sub1m_SRR13997829.g.vcf.gz", where the variant calls will be written.
 
-_with `-v` in the `bcftools call` it will print to file only the variable positions_
+* _with `-v` in the `bcftools call` it will print to file only the variable positions_
+* _to continue with the gatk analysis [GenomicsDBImport](https://github.com/Pas-Kapli/snpcaller/wiki/Joint-variant-calling-from-multiple-samples#database-with-all-samples) etc) indexing of the gvcf file is required: _
+
+```
+bcftools index sub1m_SRR13997829.g.vcf.gz
+```
+
 
 ## Output GVCF file:
 
