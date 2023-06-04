@@ -12,6 +12,8 @@ gatk GenomicsDBImport -R ref-NW_021166489.fna --sample-name-map sample_map.txt -
 4. `-L NC_041329.1` Specifies the genomic interval(s) to import. In this case, it specifies the entire NC_041329.1 record in the fasta file as the interval input. It could have been something like `-L chr1:1000000-2000000` if we wanted to do a specific part of a genome.
 5. `--batch-size 200` This option determines how many samples are processed at a time before writing to disk. Larger batch size can increase performance but also requires more memory.
 
+_it took three days for chrm1 of Podmur and 34 samples_
+
 ## Create the joint VCF file
 
 Using the database created above `GenotypeGVCFs` can create the joint vcf file given the reference genome in fasta file. 
