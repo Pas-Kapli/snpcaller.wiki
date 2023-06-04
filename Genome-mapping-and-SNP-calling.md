@@ -85,7 +85,7 @@ _This command besides the GVCF file also outputs an indexed file of the GVCF. Th
 ## Call SNPs with bcftools
 
 ```
-bcftools mpileup -max-depth 1000000 --threads 10 -Ou --gvcf 0 -f ref-NW_021166489.fna -I markdup.bam | bcftools call --threads 10 -Ou -m --gvcf 0 -Ov --ploidy 2 -o sub1m_SRR13997829.g.vcf.gz
+bcftools mpileup --max-depth 1000000 --threads 10 -Ou --gvcf 0 -f ref-NW_021166489.fna -I markdup.bam | bcftools call --threads 10 -Ou -m --gvcf 0 -Ov --ploidy 2 -o sub1m_SRR13997829.g.vcf.gz
 ```
 
 **Explanations:**
