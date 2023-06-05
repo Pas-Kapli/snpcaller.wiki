@@ -55,5 +55,9 @@ BuildDatabase -name 64176_Podarcis-muralis-families 64176_Podarcis-muralis-famil
 ```
 
 ```
-~/RepeatMasker/RepeatMasker -a -e NCBI -lib 64176_Podarcis-muralis-families.fa -pa 30 64176_Podarcis-muralis
+RepeatMasker -a -e NCBI -lib 64176_Podarcis-muralis-families.fa -gff -pa 30 64176_Podarcis-muralis
+```
+
+```
+bedtools convert -i <repeatmasker_output.gff> -o bed > <output.bed>
 ```
