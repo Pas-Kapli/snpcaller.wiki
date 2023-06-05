@@ -58,6 +58,10 @@ BuildDatabase -name 64176_Podarcis-muralis-families 64176_Podarcis-muralis-famil
 RepeatMasker -a -e NCBI -lib 64176_Podarcis-muralis-families.fa -gff -pa 30 64176_Podarcis-muralis
 ```
 
+python commands for converting gff file to bed file
 ```
-bedtools convert -i <repeatmasker_output.gff> -o bed > <output.bed>
+import pandas as pd
+import gff2bed
+gff_data = pd.DataFrame(gff2bed.parse(GFF3_FILE))
+gff_data.to_csv(FILE.bed, sep='\t')
 ```
