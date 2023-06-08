@@ -14,6 +14,8 @@ gatk GenomicsDBImport -R ref-NW_021166489.fna --sample-name-map sample_map.txt -
 
 _it took three days for chrm1 of Podmur and 34 samples (single thread and default memory requirements)_
 
+_An alternative to the `gatk GenomicsDBImport` is the `gatk CombineGVCFs` but it is expected to be [slower and suboptimal](https://sites.google.com/a/broadinstitute.org/legacy-gatk-forum-discussions/tutorials/11813-how-to-consolidate-gvcfs-for-joint-calling-with-genotypegvcfs)_
+
 ## Create the joint VCF file
 
 Using the database created above `GenotypeGVCFs` can create the joint vcf file given the reference genome in fasta file. 
