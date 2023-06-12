@@ -34,8 +34,22 @@ gatk VariantFiltration -R ref-NW_021166489.fna -V gendb://dbcohort -O joint_filt
 1. `-R ref-NW_021166489.fna` Specifies the reference genome fasta file.
 2. `-V gendb://dbcohor` the name of the GenomicsDB workspace created above. This allows the VariantFiltration tool to apply the filtering criteria to the samples stored in the GenomicsDB workspace.
 3. `-O  joint_filt.vcf.gz` Specifies the output VCF file that will contain the filtered variants.
-4. `--filter-expression "QD < 2.0 || MQ < 40.0"`: Specifies the filter expression. In this case, the expression includes two filter variants with QD < 2.0, and variants with MQ < 40.0. This means that variants with a Quality normalized by Depth (QD) value less than 2.0 or a Mapping Quality (MQ) value less than 40.0 will be filtered out. The || operator means "or". Check [here](https://gatk.broadinstitute.org/hc/en-us/articles/360035890471-Hard-filtering-germline-short-variants) for some guidelines.
+4. `--filter-expression "QD < 2.0 || MQ < 40.0"`: Specifies the filter expression (this is termed as "[hard filtering](https://gatk.broadinstitute.org/hc/en-us/articles/360035890471-Hard-filtering-germline-short-variants)"). In this case, the expression includes two filter variants with QD < 2.0, and variants with MQ < 40.0. This means that variants with a Quality normalized by Depth (QD) value less than 2.0 or a Mapping Quality (MQ) value less than 40.0 will be filtered out. The || operator means "or". Check [here](https://gatk.broadinstitute.org/hc/en-us/articles/360035890471-Hard-filtering-germline-short-variants) for some guidelines.
 5. `--filter-name "my_filters"`: Specifies a name for the filter that will be added to the FILTER field of the output VCF file. In this case, the name is "my_filters".
+
+Based on the `gatk` documentation it is not recommended to use the logical "||" instead it is advised to use the `-filter` parameter. Here is a filtering command according to the gatk guidelines [here](https://gatk.broadinstitute.org/hc/en-us/articles/360035531112--How-to-Filter-variants-either-with-VQSR-or-by-hard-filtering) and [here](https://gatk.broadinstitute.org/hc/en-us/articles/360035890471-Hard-filtering-germline-short-variants): 
+
+```
+gatk VariantFiltration \
+--variant variants/trio.SNP.vcf \
+--filter-expression "QD < 2.0" --filter-name "QD2" \
+--filter-expression "SOR > 3.0" --filter-name "SOR3" \
+--filter-expression "FS > 60.0" --filter-name "FS60" \
+--filter-expression "MQ < 40.0" --filter-name "MQ40" \
+--filter-expression "MQRankSum < -12.5" --filter-name "MQRankSum-12.5" \
+--filter-expression "ReadPosRankSum < -8.0" --filter-name "ReadPosRankSum-8" \
+--output variants/trio.SNP.filtered.vcf
+```
 
 ```
 gatk SelectVariants -V joint_filt.vcf.gz -O joint_filtered.vcf.gz --exclude-filtered -select-type SNP
