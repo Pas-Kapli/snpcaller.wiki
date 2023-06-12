@@ -28,7 +28,7 @@ gatk GenotypeGVCFs -R ref-NW_021166489.fna -V gendb://dbcohort -O joint.vcf.gz -
 
 
 ```
-gatk VariantFiltration -R ref-NW_021166489.fna -V dbcohort -O joint_filt.vcf.gz -filter "QD < 2.0 || MQ < 40.0" --filter-name my-filters
+gatk VariantFiltration -R ref-NW_021166489.fna -V gendb://dbcohort -O joint_filt.vcf.gz -filter "QD < 2.0 || MQ < 40.0" --filter-name my-filters
 ```
 
 1. `-R ref-NW_021166489.fna` Specifies the reference genome fasta file.
