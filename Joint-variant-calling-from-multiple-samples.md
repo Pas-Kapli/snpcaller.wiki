@@ -41,14 +41,14 @@ Based on the `gatk` documentation it is not recommended to use the logical "||" 
 
 ```
 gatk VariantFiltration \
---variant variants/trio.SNP.vcf \
+-R ref-NW_021166489.fna -V gendb://dbcohort \
 --filter-expression "QD < 2.0" --filter-name "QD2" \
 --filter-expression "SOR > 3.0" --filter-name "SOR3" \
 --filter-expression "FS > 60.0" --filter-name "FS60" \
 --filter-expression "MQ < 40.0" --filter-name "MQ40" \
 --filter-expression "MQRankSum < -12.5" --filter-name "MQRankSum-12.5" \
 --filter-expression "ReadPosRankSum < -8.0" --filter-name "ReadPosRankSum-8" \
---output variants/trio.SNP.filtered.vcf
+--output joint_filt.vcf.gz
 ```
 
 ```
