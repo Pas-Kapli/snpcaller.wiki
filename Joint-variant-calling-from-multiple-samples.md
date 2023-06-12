@@ -34,7 +34,7 @@ gatk VariantFiltration -R ref-NW_021166489.fna -V gendb://dbcohort -O joint_filt
 1. `-R ref-NW_021166489.fna` Specifies the reference genome fasta file.
 2. `-V gendb://dbcohor` the name of the GenomicsDB workspace created above. This allows the VariantFiltration tool to apply the filtering criteria to the samples stored in the GenomicsDB workspace.
 3. `-O  joint_filt.vcf.gz` Specifies the output VCF file that will contain the filtered variants.
-4. `--filter-expression "QD < 2.0 || MQ < 40.0"`: Specifies the filter expression. In this case, the expression includes two filter variants with QD < 2.0, and variants with MQ < 40.0. This means that variants with a Quality by Depth (QD) value less than 2.0 or a Mapping Quality (MQ) value less than 40.0 will be filtered out. The || operator means "or".
+4. `--filter-expression "QD < 2.0 || MQ < 40.0"`: Specifies the filter expression. In this case, the expression includes two filter variants with QD < 2.0, and variants with MQ < 40.0. This means that variants with a Quality normalized by Depth (QD) value less than 2.0 or a Mapping Quality (MQ) value less than 40.0 will be filtered out. The || operator means "or".
 5. `--filter-name "my_filters"`: Specifies a name for the filter that will be added to the FILTER field of the output VCF file. In this case, the name is "my_filters".
 
 ```
