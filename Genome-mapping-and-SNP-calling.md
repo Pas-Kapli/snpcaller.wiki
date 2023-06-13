@@ -65,7 +65,7 @@ After marking duplicates we use samtools to index the bam file as before and we 
 
 _The `MarkDuplicates` could alternatively be done with `samtools` with `samtools markdup bam_sort output.bam`. However, the command was throwing me an error when I tried it._
 
-## Call SNPs with gatk
+## Call variants with gatk
 
 
 ```
@@ -82,7 +82,7 @@ gatk HaplotypeCaller -R ref-NW_021166489.fna -I markdup.bam -O sub1m_SRR13997829
 
 _This command besides the GVCF file also outputs an indexed file of the GVCF. This file is necessary for downstream analysis with gatk_
 
-## Call SNPs with bcftools
+## Call variants with bcftools
 
 ```
 bcftools mpileup --max-depth 1000000 --threads 10 -Ou --gvcf 0 -f ref-NW_021166489.fna -I markdup.bam | bcftools call --threads 10 -Ou -m --gvcf 0 -Ov --ploidy 2 -o sub1m_SRR13997829.g.vcf.gz
