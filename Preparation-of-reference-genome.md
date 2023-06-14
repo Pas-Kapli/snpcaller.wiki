@@ -65,4 +65,3 @@ import gff2bed
 gff_data = pd.DataFrame(gff2bed.parse(GFF3_FILE))
 gff_data.to_csv(FILE.bed, sep='\t')
 ```
-_This only gives me coding sequences...??_
