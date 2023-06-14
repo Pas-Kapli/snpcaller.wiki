@@ -41,7 +41,7 @@ Based on the `gatk` documentation it is not recommended to use the logical "||" 
 
 ```
 gatk VariantFiltration \
--R ref-NW_021166489.fna -V gendb://dbcohort \
+-R ref-NW_021166489.fna -V joint.vcf.gz \
 --filter-expression "QD < 2.0" --filter-name "QD2" \
 --filter-expression "SOR > 3.0" --filter-name "SOR3" \
 --filter-expression "FS > 60.0" --filter-name "FS60" \
