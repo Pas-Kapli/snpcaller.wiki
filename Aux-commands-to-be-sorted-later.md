@@ -11,3 +11,8 @@ extract each chromosome sequence with `samtools faidx`
 ```
 count=0; for i in `cat chromorosome-codes.txt`; do count=$(($count+1)); samtools faidx PodMur_1.0.fna $i > chrom${count}-${i}.fasta; done
 ```
+
+get average read depth:
+```
+samtools depth alignment.bam | awk '{sum += $3} END {print sum/NR}'
+```
