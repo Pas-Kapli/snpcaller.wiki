@@ -53,7 +53,7 @@ gatk VariantFiltration \
 In the next step, we convert the filtered records to null genotype (./.), this way we can later use the bcftools consensus and for these records it will add an "N". If we excluded the filtered records then bcftools would just use the reference state for these sites.
 
 ```
-gatk SelectVariants -V joint_filt.vcf.gz -O joint_filtered.vcf.gz --set-filtered-gt-to-nocall
+gatk SelectVariants -V joint_filt.vcf.gz -O joint_filtered.vcf.gz --set-filtered-gt-to-nocall TRUE
 ```
 
 This is what yuttapong was doing but he had another way of doing the consensus sequences:
