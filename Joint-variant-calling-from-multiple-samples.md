@@ -54,6 +54,7 @@ In the next step, we convert the filtered records to null genotype (./.), this w
 
 ```
 bcftools view joint_filt.vcf.gz | bcftools filter -e 'FILTER!="PASS"' -S . -O z -o joint_filt-nocall.vcf.gz
+tabix joint-filtered-nocall.vcf.gz
 ```
 
 This is what yuttapong was doing but he had another way of doing the consensus sequences:
