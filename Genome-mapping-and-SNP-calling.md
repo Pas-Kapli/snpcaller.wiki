@@ -36,10 +36,10 @@ The `bwa mem` algorithm works by seeding alignments with maximal exact matches (
 ```
 bwa mem -R "@RG\\tID:sub1m_SRR13997829\\tSM:sub1m_SRR13997829\\tPL:Illumina" -c 100 -M -T 50 -M ref-NW_021166489.fna sub1m_SRR13997829_{1,2}_paired.fastq.gz > sam
 ```
-* The `-R` option is used to specify a read group header line for the input reads. The read group header line provides metadata about the sequencing run, including the sequencing platform, individual sample information etc. The read group header line is typically included in BAM files produced from the aligned reads and is used by downstream analysis tools for quality control and sample identification.
-* `-c 100` sets the maximum number of gap opens allowed during the alignment process. In BWA, gaps can occur due to insertions or deletions in the sequences being aligned. 
-* `-M` is used to mark shorter split hits as secondary alignments. BWA can generate split alignments for reads that align partially to different regions of the reference genome. The -M option flags shorter split hits as secondary alignments, indicating that they may not represent the primary alignment for a read.
-* `-T 50` sets the maximum edit distance for an alignment. Edit distance refers to the number of substitutions, insertions, and deletions required to transform a read to its alignment position. Alignments with a higher edit distance will be discarded. 
+* The `-R` option is used to specify a read group header line for the input reads. The read group header line is typically included in BAM files produced from the aligned reads and is used by downstream analysis tools for quality control and sample identification.
+* `-c 100` Discard a `MEM` (seeding alignments with maximal exact matches) if it has more than 100 occurrences in the genome.  
+* `-M` is used to mark shorter split hits as secondary alignments (for Picard compatibility). BWA can generate split alignments for reads that align partially to different regions of the reference genome. The -M option flags shorter split hits as secondary alignments, indicating that they may not represent the primary alignment for a read.
+* `-T 50` Don’t output alignment with score lower than INT. This option only affects output.  
 
 ## Convert SAM to BAM files
 SAM files are too large text files and it is better to be converted to the equivalent binary file format (BAM). In the below commands, the SAM file is converted to a BAM file where the fix mate information of the paired-end reads is recorded, then the reads are sorted by mapping position, and finally, the BAM file is indexed. 
